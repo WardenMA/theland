@@ -10,20 +10,19 @@
 </head><body>
 <div id="atlasBoot" role="status"><strong>应许之地 <small>The Land</small></strong><span id="bootText">正在载入地图…</span><button id="bootRetry" onclick="location.reload()" hidden>重新加载</button><noscript>请使用支持 JavaScript 的浏览器打开。</noscript></div>
 <header id="mast">
-  <button id="atlasBrand" title="返回历史全景" aria-label="应许之地 The Land · 返回历史全景" onclick="overview()">
-   <svg viewBox="0 0 40 36" width="34" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="12" r="9" fill="currentColor" stroke="none"/><path d="M1 24 12 13l5 6 7-10 15 16" fill="#123e39"/><path d="m3 28 13-4 17 4M9 32l9-2 10 2"/></svg>
-   <span>应许之地<small lang="en">The Land</small></span>
-  </button>
   <nav aria-label="浏览地图">
+   <button id="atlasBrand" title="返回历史全景" aria-label="应许之地 The Land · 返回历史全景" onclick="overview()">
+    <svg viewBox="0 0 40 36" width="34" height="32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="12" r="9" fill="currentColor" stroke="none"/><path d="M1 24 12 13l5 6 7-10 15 16" fill="#123e39"/><path d="m3 28 13-4 17 4M9 32l9-2 10 2"/></svg>
+    <span>应许之地<small lang="en">The Land</small></span>
+   </button>
    <button id="showAll" onclick="overview()">全景</button>
    <button id="showChapters" aria-haspopup="dialog" onclick="menuOpen('journeys')" aria-label="历史阶段"><span class="compactEra">历史阶段</span> <svg viewBox="0 0 12 8" width="11" height="7" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-   <button id="showPeople" title="人物志、关系图谱与生平地图" onclick="search(true)">人物</button>
-   <button type="button" id="showGraph" title="人物图谱 · 按书卷或专题查看人物关系" aria-label="人物图谱" aria-haspopup="dialog" aria-controls="kinView" onclick="kinBook()"><svg aria-hidden="true" viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 18 14 9m4 0 6 9M10 22h12"/><circle cx="16" cy="5.5" r="4"/><circle cx="6" cy="22" r="4"/><circle cx="26" cy="22" r="4"/></svg><span class="graphLong">人物图谱</span><span class="graphShort">图谱</span></button>
-   <button id="showPlaces" onclick="openCurrentPlace()" aria-haspopup="dialog">地点志</button>
    <button id="showRealms" aria-pressed="false" title="叠加或隐藏当前时期的版图" onclick="toggleRealm()"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 2 1 7l9 5 9-5zM1 11l9 5 9-5M1 15l9 5 9-5"/></svg>版图</button>
   </nav>
-  <div class="readerTools">
-   <button id="findAtlas" onclick="search()" aria-label="查找人物、地点或经文" title="查找人物、地点或经文（/）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="M15 15l6 6"/></svg><span>查找</span><kbd>/</kbd></button>
+  <button id="findAtlas" onclick="search()" aria-haspopup="dialog" aria-controls="finder" aria-keyshortcuts="/" aria-label="查找人物、地点或经文出处" title="查找人物、地点或经文出处（/）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="M15 15l6 6"/></svg><span>查找</span><span class="findHint">人物、地点或经文出处</span><kbd>/</kbd></button>
+  <div class="readerTools" role="group" aria-label="查阅与显示">
+   <button type="button" id="showGraph" title="人物图谱 · 按书卷或专题查看人物关系" aria-label="人物图谱" aria-haspopup="dialog" aria-controls="kinView" onclick="kinBook()"><svg aria-hidden="true" viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 18 14 9m4 0 6 9M10 22h12"/><circle cx="16" cy="5.5" r="4"/><circle cx="6" cy="22" r="4"/><circle cx="26" cy="22" r="4"/></svg><span class="graphLong">人物图谱</span><span class="graphShort">图谱</span></button>
+   <button id="showPlaces" onclick="openCurrentPlace()" aria-haspopup="dialog" title="地点志"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>地点志</button>
    <button class="onlyMapBtn" aria-label="纯地图" title="纯地图（M）" onclick="onlyMap()"><svg viewBox="0 0 24 24" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/></svg><span>纯地图</span></button>
    <button id="full" aria-label="全屏" title="全屏" onclick="toggleFull()"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg></button>
    <button id="moreAtlas" onclick="menuOpen('atlasSettings')" aria-haspopup="dialog" aria-label="更多工具与显示设置" title="更多工具与显示设置"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19.5" cy="12" r="2"/></svg></button>
@@ -130,9 +129,13 @@
  <input type="search" id="siteQuery" placeholder="输入中文或英文地名" aria-label="搜索地点志" oninput="listStudySites()">
  <div id="pickSites"></div>
 </dialog>
-<dialog id="finder"><div class="row"><h2>查找</h2><button onclick="finder.close()">关闭 ×</button></div>
-<input type="search" id="query" placeholder="搜索人物、地名或经文，如 大卫、伯利恒、王上9:15" aria-label="搜索人物、行程、支派与经文" oninput="window.list()">
-<div id="findModes"></div><div id="results"></div></dialog>
+<dialog id="finder" aria-labelledby="finderTitle"><div class="row"><h2 id="finderTitle">查找</h2><button onclick="finder.close()">关闭 ×</button></div>
+<input type="search" id="query" placeholder="人名、地名或经文出处，如 王上9:15" aria-label="查找人物、地点或经文出处" oninput="window.list()">
+<div id="findModes" role="group" aria-label="查找范围">
+ <button data-mode="people" aria-pressed="true" onclick="findSet('people')">人物</button>
+ <button data-mode="text" aria-pressed="false" onclick="findSet('text')">地点</button>
+</div>
+<div id="results"></div></dialog>
 <main id="mainSplit"><div id="map"><canvas id="atlas" aria-label="旧新约历史行程地图"></canvas><div id="tools"><select id="stage" aria-label="历史阶段" onchange="if(this.value==='all')overview();else if(this.value==='lots')showLots();else if(this.value==='divided')showSplit();else if(this.value==='exile')openExile();else if(this.value==='between')openBetween();else if(this.value.startsWith('nt'))openNT(+this.value.slice(2));else if(this.value.startsWith('age'))enterReign(+this.value.slice(3));else openRoute(+this.value)"><option value="all">全部时期</option><option value="0">列祖时期</option><option value="1">出埃及与旷野</option><option value="3">约书亚时期</option><option value="age0">士师时代</option><option value="age1">联合王国 · 扫罗</option><option value="age2">大卫 · 希伯仑</option><option value="age3">大卫 · 耶路撒冷</option><option value="age4">所罗门</option><option value="divided">南北国与亡国</option><option value="exile">被掳与归回</option><option value="between">两约之间</option><option value="nt0">耶稣生平</option><option value="nt1">初期教会</option><option value="nt2">保罗初次传道</option><option value="nt3">保罗第二次传道</option><option value="nt4">保罗第三次传道</option><option value="nt5">保罗往罗马</option></select><button id="churchKey" onclick="churchDirectory()" aria-haspopup="dialog">收信教会</button><button id="ntCompare" onclick="ntOverlay()">行程对照</button><button id="ntBook" onclick="ntDirectory()">目录</button><button id="periodZoom" onclick="toggleBetweenZoom()">犹太近景</button><button id="periodToggle" onclick="togglePeriodCompare()">前后对照</button><div id="exileViews"><button value="world" onclick="changeExileView(this.value)"><span>近东全图</span><small>近东</small></button><button value="judah" onclick="changeExileView(this.value)"><span>犹大诸城</span><small>犹大</small></button><button value="compare" onclick="changeExileView(this.value)"><span>归回对照</span><small>对照</small></button></div><button id="geoSpan" onclick="flipDiv()">近东全图</button><label><input id="all" type="checkbox" checked onchange="overlay=this.checked;updateNav();draw()">其他行程</label><label><input type="checkbox" id="roads" onchange="showRoads=this.checked;draw()">古道</label><label><input id="follow" type="checkbox" checked onchange="follow=this.checked;if(follow)center()">跟随</label></div>
 <div id="periodCompare" hidden><span id="periodBefore"></span><span id="periodAfter"></span><input type="range" min="0" max="100" step="1" value="50" id="periodWipe" aria-label="拖动分界线比较两时期的版图" oninput="drawWipe()"></div><div id="layerLegend" hidden>
  <select id="realmSelect" aria-label="选择全景版图时期" onchange="changePanorama(this.value)"></select>
@@ -175,7 +178,7 @@
    <path d="M251 79q-33 4-12 7t-7 6q-32 4-13 12h-24q-10-9 24-12t12-6q-16-3 20-7" fill="#d6b478"/>
   </svg>
   <div><h2 id="guideTitle">应许之地 <span lang="en">The Land</span></h2>
-  <div class="landEdition"><span id="editionName">网络版</span><i></i><span id="releaseNo">v1.0.1</span><i></i><time id="releaseDate" datetime="2026-12-20">2026 年 12 月 20 日更新</time></div></div>
+  <div class="landEdition"><span id="editionName">网络版</span><i></i><span id="releaseNo">v1.0.2</span><i></i><time id="releaseDate" datetime="2026-12-25">2026 年 12 月 25 日更新</time></div></div>
   <button id="leaveHelp" type="button" aria-label="关闭说明" onclick="by('help').close()">×</button>
  </div>
  <div class="landInfoTabs" role="tablist" aria-label="网站信息">
@@ -202,13 +205,13 @@
   </div>
   <div id="guide-panel" role="tabpanel" tabindex="0" aria-labelledby="info-guide" hidden>
    <h3>第一次使用</h3>
-   <p>点「历史阶段」按叙事阅读，或在「查找」里输入人名、地名。想从头浏览，点「全景」。</p>
+   <p>点「历史阶段」按叙事阅读，或点「查找」输入人名、地名或经文出处。电脑上也可以按 / 打开查找。想从头浏览，点「全景」。</p>
    <p class="landInfoNote"><b>手机与平板</b>　单指拖动地图，双指缩放。上下拖动地图和阅读栏之间的横条，可调整两处的显示比例。点「事件」「经文」「背景」切换阅读内容。</p>
    <h3>人物、地点与图谱</h3>
    <p>点顶栏「人物图谱」（手机上为「图谱」），从《创世记》开始浏览。用左栏切换书卷或专题，在手机上先点图谱左上角的「☰」。点选圆点读人物资料和经文，点「人物主页」或「生平地图」继续查考。</p>
-   <p>也可从「人物」进入人物主页，点右上角「书卷图谱」定位到此人。选定的人物有金色描边，相关人物及连线会一同突出显示。点「上一页」返回原处。</p>
+   <p>也可在「查找」中搜索人名，从「人物志」进入人物主页，点右上角「书卷图谱」定位到此人。选定的人物有金色描边，相关人物及连线会一同突出显示。点「上一页」返回原处。</p>
    <details><summary>阅读与投屏</summary><p>选择「历史阶段」查阅各时期，点「全景」返回总览。用鼠标滚轮或双指缩放地图。用「事件」「经文」「背景」切换内容。桌面可拖动阅读栏左边缘，双击恢复默认宽度。点击「纯地图」或按 M 隐藏阅读栏和时间轴，按 Esc 返回。左右方向键前后移动。右上角的更多菜单可切换地图语言和全屏。</p></details>
-<details><summary>查找人物生平</summary><p>在「查找」输入人名，顶部会显示生平地图预览。点图或按回车展开，遇到同名人物请先核对身份。「人物」可以直接按时期浏览。「地点」可搜索地名和经文章节，优先显示发生在当地的事件。点「经文」阅读和合本及平行经文，点地图上的地名可切换多次到访。点击「版图」叠加当前记载所处时期的势力范围。选择阶段可聚焦一段行程，按左右键可逐条阅读。点击「返回通史」会回到原来的地图位置。</p></details>
+<details><summary>查找人物生平</summary><p>在「查找」输入人名，顶部会显示生平地图预览。点图或按回车展开，遇到同名人物请先核对身份。在「查找」中选「人物」，清空搜索框即可按时期浏览。「地点」可搜索地名和经文章节，优先显示发生在当地的事件。点「经文」阅读和合本及平行经文，点地图上的地名可切换多次到访。点击「版图」叠加当前记载所处时期的势力范围。选择阶段可聚焦一段行程，按左右键可逐条阅读。点击「返回通史」会回到原来的地图位置。</p></details>
 <details><summary>地点志与人物对照</summary><p>在「查找」中选「地点」，输入地名可打开地点志，按时期读当地记载。点周边地名切换地点。在人物生平页点「对照」选择另一位人物，可分别筛选两人的生平阶段。共同地点仅表示两份资料提到同一地点，未必同时到访。点经文对读原文，点「返回」回到上一处。</p></details>
 <details><summary>地理图层与海拔</summary><p>点地图缩放控件旁的「图层」，可在通史、生平、地点志和人物对照中叠加地理分区、古代道路、港口与航线或海拔分层。点某个名称可单独查看，关闭后回到原图。地形分区和古道表示大致范围与走向。比例尺按当前地图中心纬度估算东西向距离。</p><p>海拔剖面按地点间直线距离排列，标高为近似值，非实测纵断面。点地名或曲线切换地点。古今地名选列今称、遗址与大致范围，存在争议的地点标为候选址。参考资料列在各主题下。</p></details>
 <details><summary>版图与地形</summary><p>地图默认显示地形。点顶栏「版图」叠加当前阶段的势力范围，再点一次隐藏。全景下可选版图年代。进入历史阶段后，着色随时间轴变化，阅读进度和缩放位置保留。</p>

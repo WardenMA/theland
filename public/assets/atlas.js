@@ -2733,7 +2733,9 @@ function findShow(k,plain){
  const people=mode==='people'?all:[],top=k&&people.length?people[0]:null
  const el=by('results')
  let html=''
- by('findModes').innerHTML=[['people','人物'],['text','地点']].map(([id,n])=>'<button aria-pressed="'+(id===mode)+'" onclick="findSet('+quotedID(id)+')">'+n+'</button>').join('')
+ for(const button of by('findModes').children){
+  button.setAttribute('aria-pressed',String(button.dataset.mode===mode))
+ }
  if(mode==='people'&&entries.length){
   html+='<h3>经文中的人物足迹　·　'+entries.length+' 条</h3>'
   for(let {p,j,a,ref} of entries)html+='<button onclick="showLife('+quotedID(p.id)+','+j+')"><b>'+lifeLabel(p,true)+'　·　'+a.n+' ↗</b><small>'+ref[0]+'</small><span>'+a.title+'</span></button>'
@@ -2813,7 +2815,12 @@ function list(){
  if(related)s+='<details class="relatedPlaces"><summary>另有 '+(related.match(/<button/g)||[]).length+' 条记载提及这个地点</summary>'+related+'</details>'
  findShow(k,s)
 }
-q.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('results').querySelector('button')?.click()}
+q.onkeydown=e=>{
+ if(e.key!=='Enter'||e.isComposing)return
+ // 打开生平后焦点移到返回按钮，避免同一次回车再次触发它。
+ e.preventDefault()
+ if(q.value.trim())$('results').querySelector('button')?.click()
+}
 // 总轴按叙事分段。每个条目引用原来的行程、分地、王国或列王记录。
 const historySections=[],historyStops=[],historyById=new Map()
 const historySlider=by('historySlider'),historyDock=by('historyDock'),historyPath=by('historyPath')
@@ -4471,13 +4478,13 @@ function kinName(c){
 }
 function kinLifeHit(p,feature,row){
  const id=kinCodes[p.id]
- return `<div class="kinResult">${row}<button class="kinResultLink" onclick="openKin('${id}')">${kinEsc(lifeLabel(p,true))} · 人物志与关系图谱　↗</button></div>`
+ return `<div class="kinResult">${row}<button class="kinResultLink" onclick="openKin('${id}')">${kinEsc(lifeLabel(p,true))} · 人物志　↗</button></div>`
 }
 function kinSearchRows(cs){
  return `<h3>人物志　·　${cs.length} 条</h3>`+cs.map(c=>`<button class="kinFinderHit" onclick="openKin('${c.id}')"><b>${kinEsc(c.name_zh)}　<small>${kinEsc(c.name_en)}</small></b><strong>${kinEsc(c.book)} ↗</strong><span>${kinEsc(c.summary)}</span></button>`).join('')
 }
 function kinShelf(){
- return `<div class="kinShelf"><button onclick="openKin()"><b>人物志</b><small>${kinById.size} 个条目</small></button><button onclick="kinBook()"><b>书卷图谱</b><small>按书卷与专题</small></button><button onclick="openPair()"><b>人物对照</b><small>扫罗与大卫</small></button></div>`
+ return `<div class="kinShelf"><button onclick="openKin()"><b>人物志</b><small>${kinById.size} 个条目</small></button><button onclick="openPair()"><b>人物对照</b><small>扫罗与大卫</small></button></div>`
 }
 function kinLocalLink(p,detail=false){
  return `<button onclick="openKin('${kinCodes[p.id]}')">${kinEsc(lifeLabel(p,true))}${detail?' · 人物志':''} ↗</button>`

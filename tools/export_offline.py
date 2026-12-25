@@ -55,7 +55,7 @@ def export():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("file", nargs="?", type=Path, default=ROOT / "应许之地-离线版-v1.0.1.html")
+    parser.add_argument("file", nargs="?", type=Path, default=ROOT / "应许之地-离线版-v1.0.2.html")
     out = parser.parse_args().file.resolve()
     if out.suffix.lower() != ".html" or PUBLIC in out.parents:
         parser.error("请在 public 目录之外指定 .html 输出路径。")

@@ -243,13 +243,11 @@ header .row strong{white-space:nowrap}
 .joshSwitch button,.kingMeta button{font-size:13px;color:#17554b;padding:6px 8px;border:1px solid #b4c6b7}
 .joshSwitch button[aria-pressed=true]{background:#16534a;color:#fff9e7}
 .joshSwitch button:last-child,.kingMeta button{margin-left:auto;border-color:transparent;background:#efe6cd}
-#showPeople{color:#ffdaa4}
 #finder{width:min(710px,96vw);max-height:90dvh;padding:20px 24px}
 #finder[open]{display:flex;flex-direction:column;gap:10px;overflow:hidden}
 #finder h2{margin:0;font-size:21px}
 #finder #query{padding:11px;font-size:16px;width:100%;background:#fffcf6;min-height:43px}
-#finder #chips{margin:0;gap:5px}
-#finder #chips[hidden]{display:none}
+#finder #query:focus{outline:2px solid var(--jade);outline-offset:-1px}
 #findModes{display:flex;border-bottom:1px solid #d7c8ae;gap:8px}
 #findModes button{border-radius:0;padding:6px 10px;color:#67756b;font-size:14px;border:0;border-bottom:3px solid transparent}
 #findModes button[aria-pressed=true]{color:#12574c;border-color:#b6853d;font-weight:bold}
@@ -358,23 +356,127 @@ body:has(#line.royalLine),body:has(#yearControls:not([hidden])){--chapter-height
 body:has(#historyDock.atOverview){--chapter-height:0px}
 body button{transition:background-color .14s,color .14s}
 button:focus-visible,select:focus-visible,.readHandle:focus-visible{outline:2px solid #d39d48;outline-offset:-2px}
-#mast{height:var(--mast-height);display:flex!important;gap:clamp(18px,3vw,58px);align-items:stretch;flex-wrap:nowrap;justify-content:flex-start;background:var(--pine);padding:0 clamp(12px,1.7vw,32px);border:0;border-bottom:1px solid #fae7bc33}
-#mast nav,.readerTools,#mast button{display:flex;align-items:center;flex-wrap:nowrap;white-space:nowrap}
-#mast button{height:100%;border:0;background:none;outline-offset:-3px;justify-content:center;padding:0 9px;margin:0;font:500 14px/1.4 "Microsoft YaHei",sans-serif;color:#f5f0df;border-radius:0;gap:0}
-#mast #atlasBrand{padding:0;gap:9px;color:#f1cd8d}
-#mast #atlasBrand span{font:700 21px/1 var(--song);letter-spacing:3px;color:#fff4dc}
-#mast nav{flex:1 1 auto;width:auto;order:0;padding:0;margin:0;overflow:visible;background:none;justify-content:flex-start;gap:clamp(3px,1.15vw,24px)}
-#mast nav button{position:relative;flex:none;font-size:15px;letter-spacing:.04em}
-#mast nav button svg{margin-left:7px;width:11px;height:7px}
+/* 左侧切换地图视角，中间查找，右侧查阅资料与调整显示。 */
+#mast{
+ display:flex!important;align-items:center;justify-content:space-between;flex-wrap:nowrap;
+ height:var(--mast-height);padding:0 clamp(12px,1.65vw,32px);gap:clamp(12px,2vw,40px);
+ background:var(--pine);border:0;border-bottom:1px solid #fae7bc33
+}
+#mast nav,#mast .readerTools,#mast button{display:flex;align-items:center;white-space:nowrap;flex-wrap:nowrap}
+#mast nav,#mast .readerTools{flex:1 0 0;min-width:max-content;height:100%}
+#mast nav{justify-content:flex-start;order:0;gap:clamp(4px,.85vw,20px);width:auto;padding:0;margin:0;overflow:visible;background:none}
+#mast .readerTools{justify-content:flex-end;gap:4px}
+#mast button{
+ position:relative;justify-content:center;flex:none;gap:6px;margin:0;padding:0 9px;
+ height:36px;border:0;border-radius:5px;background:transparent;color:#f5f0df;
+ font:500 15px/1.4 "Microsoft YaHei",sans-serif;outline-offset:-2px
+}
+#mast button:hover{color:#ffe6ae;background:#fff2cf12}
+#mast button:focus-visible{outline:2px solid #ffdb9c}
+#mast button span{display:inline;color:inherit;letter-spacing:inherit}
+#mast svg{width:18px;height:18px;flex:none}
+#mast #atlasBrand{padding:0;margin-right:clamp(10px,1.5vw,32px);gap:9px;color:#f1cd8d}
 #mast #atlasBrand svg{width:31px;height:30px}
-#mast nav button[aria-pressed=true]{color:#ffdb9c}
-#mast nav button[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;inset-inline:6px;height:3px;background:#ebbf79}
-#mast button:hover,#mast #findAtlas:hover{color:#ffe6ae;background:#fff2cf12}
-.readerTools{gap:3px;flex:none;margin-left:auto}
-#mast .readerTools button{gap:7px;height:33px;border-radius:5px}
-.readerTools svg{width:18px;height:18px}
-#mast #findAtlas{background:#ffffff12;color:#fcf6e8;padding:0 11px;justify-content:flex-start;border:1px solid #fff2da30;min-width:118px;margin-right:8px}
-#mast kbd{margin-left:auto;padding:0 5px;font:12px/1.25 Georgia;color:#e6d9c4;border:1px solid #ead9b061;border-radius:3px}
+#mast #atlasBrand span{display:grid;gap:2px;text-align:center;font:700 21px/1 var(--song);letter-spacing:3px;color:#fff4dc}
+#mast #atlasBrand small{font:italic 12px/1 Georgia,"Times New Roman",serif;letter-spacing:2.2px;color:#edcb91}
+#mast :is(#showAll,#showChapters){height:100%;border-radius:0;letter-spacing:.04em}
+#mast #showChapters svg{width:11px;height:7px}
+#mast :is(#showAll,#showChapters)[aria-pressed=true]{color:#ffdb9c}
+#mast :is(#showAll,#showChapters)[aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;inset-inline:6px;height:3px;background:#ebbf79}
+#mast #showRealms{height:32px;border:1px solid #ffefc74a;color:#faf1df}
+#mast #showRealms svg{width:16px;height:17px}
+#mast #showRealms[aria-pressed=true]{background:#f2d59e;border-color:#f2d59e;color:var(--pine)}
+
+#mast #findAtlas{
+ flex:0 1 auto;width:clamp(268px,26vw,420px);justify-content:flex-start;gap:8px;
+ padding:0 11px;border-radius:6px;background:#fff7e6;color:var(--pine);font-weight:700
+}
+#mast #findAtlas:hover{background:#fffdf6}
+#mast #findAtlas:focus-visible{outline:2px solid #f4cc83;outline-offset:2px}
+#mast #findAtlas .findHint{color:#52685f;font-weight:400;font-size:14px;letter-spacing:.04em}
+#mast kbd{margin-left:auto;padding:0 6px;border:1px solid #bec2ac;border-radius:4px;font:14px/1.3 Georgia,serif;color:#466157}
+#mast .readerTools :is(#showGraph,#showPlaces) svg{color:#ebc782}
+#mast #showGraph .graphShort{display:none}
+#mast .onlyMapBtn{margin-left:12px;color:#e4e8da;font-size:14px}
+#mast .onlyMapBtn::before{content:"";position:absolute;left:-8px;height:18px;border-left:1px solid #ffefc74a}
+#mast .readerTools :is(#full,#moreAtlas){padding:0;width:36px}
+#mast #moreAtlas svg{width:21px;height:21px}
+
+@media(min-width:1500px){
+ #mast #atlasBrand span{font-size:23px}
+}
+@media(min-width:1800px){
+ #mast button{font-size:16px;height:40px}
+ #mast #findAtlas .findHint{font-size:15px}
+}
+@media(max-width:1160px){
+ #mast{gap:12px;padding-inline:12px}
+ #mast nav,#mast .readerTools{gap:3px}
+ #mast button{font-size:14px;padding-inline:7px}
+ #mast #atlasBrand{margin-right:8px;gap:6px}
+ #mast #atlasBrand span{font-size:18px;letter-spacing:1px}
+ #mast #findAtlas{width:250px}
+ #mast .onlyMapBtn span{display:none}
+}
+@media(max-width:980px){
+ #mast #full,#mast #findAtlas kbd{display:none}
+ #mast #findAtlas{width:224px;justify-content:center}
+ #mast #findAtlas .findHint{font-size:13px}
+ #mast .readerTools :is(#showGraph,#showPlaces) svg{display:none}
+}
+@media(max-width:840px){
+ #mast{gap:10px;padding-inline:9px}
+ #mast #findAtlas .findHint,#mast #showGraph .graphLong{display:none}
+ #mast #showGraph .graphShort{display:inline}
+ #mast #findAtlas{width:clamp(98px,18vw,148px)}
+ #mast #atlasBrand span{font-size:17px}
+ #mast #atlasBrand small{font-size:10px}
+ #mast nav,#mast .readerTools{gap:2px}
+ #mast button{padding-inline:6px;gap:4px}
+ #mast .onlyMapBtn{margin-left:6px}
+ #mast .onlyMapBtn::before{left:-4px}
+}
+@media(max-width:740px){
+ #mast{gap:6px;padding-inline:6px}
+ #mast #atlasBrand svg,#mast #showRealms svg{display:none}
+ #mast #atlasBrand{margin-right:4px}
+ #mast #atlasBrand span{font-size:16px;line-height:1.18}
+ #mast #atlasBrand small{letter-spacing:1px}
+ #mast #findAtlas{width:clamp(78px,15vw,110px);gap:5px;padding:0 7px;height:34px}
+ #mast button{padding-inline:5px}
+}
+@media(max-width:590px){
+ #mast{padding-inline:6px 3px;gap:5px}
+ #mast nav,#mast .readerTools{gap:0}
+ #mast button{font-size:13px;padding-inline:4px}
+ #mast #showChapters svg,#mast .onlyMapBtn::before{display:none}
+ #mast .onlyMapBtn{min-width:32px;margin-left:0}
+ #mast #findAtlas{width:74px}
+ #mast #atlasBrand span{font-size:15px}
+}
+@media(max-width:510px){
+ #mast #showAll,#mast .onlyMapBtn{display:none}
+ #mast nav,#mast .readerTools{flex:1 0 auto;justify-content:space-evenly}
+ #mast #atlasBrand{margin-right:0}
+ #mast #findAtlas{width:clamp(64px,17vw,84px);padding-inline:5px;font-size:14px}
+ #mast #showRealms{height:30px}
+ #mast #atlasBrand span{font-size:14px;letter-spacing:.5px}
+ #mast .readerTools #moreAtlas{width:32px}
+}
+@media(max-width:374px){
+ #mast{gap:3px;padding-inline:4px 2px}
+ #mast button{padding-inline:3px}
+ #mast #atlasBrand span{display:none}
+ #mast #atlasBrand svg{display:block;width:27px;height:27px}
+ #mast #findAtlas{width:61px;gap:3px}
+}
+@media(max-width:330px){
+ #mast #findAtlas svg{display:none}
+ #mast #findAtlas{width:43px}
+}
+@media(max-height:520px){
+ #mast #findAtlas{height:32px}
+}
 .atlasPop{padding:18px 22px;width:min(560px,94vw);max-height:90dvh;background:var(--paper);color:var(--pine);border:1px solid #dac9a8;box-shadow:0 18px 60px #07251e36;border-radius:12px;overscroll-behavior:contain}
 .atlasPop::backdrop,#finder::backdrop{background:#092c29a1;backdrop-filter:blur(2px)}
 .atlasPop button{border:0;font-size:14px;color:#224c43;text-align:left}
@@ -501,14 +603,6 @@ body.onlyMap main #restoreMain,#lifeView.onlyMap #restoreLife{display:block;posi
  #lifeTabs button{padding:4px 7px}
  .lifeBar{padding:5px 10px}
 }
-@media(max-width:945px){
- #mast{gap:10px;padding:0 10px}
- #mast #atlasBrand span{font-size:18px;letter-spacing:1px}
- #mast nav{gap:2px}
- #mast nav button{font-size:14px;padding:0 7px}
- #mast #findAtlas{min-width:0;margin:0}
- #mast kbd,.onlyMapBtn span{display:none}
-}
 @media(max-width:820px){
  body{--history-height:52px;--chapter-height:43px;--mast-height:45px}
  main,#lifeBody{grid-template-columns:100%;grid-template-rows:51% 49%}
@@ -519,10 +613,6 @@ body.onlyMap main #restoreMain,#lifeView.onlyMap #restoreLife{display:block;posi
  .readTabs button{padding:7px;font-size:13px}
  #card h1,#card .ntGroup+h1,#lifeHead h1{font-size:22px}
  #card .verse,#lifeView #lifeRead .verse{font-size:16px}
- #mast #full,#mast #atlasBrand span{display:none}
- #mast nav{justify-content:flex-start}
- #mast nav button{padding:0 6px}
- #mast .readerTools button{padding:0 7px}
  .lifeTop{padding:0 6px;gap:5px}
  .lifeTop select,.lifeTop button,.lifeBar button{padding:5px 6px;font-size:12px}
  .lifeBar{padding:5px;gap:5px}
@@ -541,14 +631,6 @@ body.onlyMap main #restoreMain,#lifeView.onlyMap #restoreLife{display:block;posi
  #historyPlay{padding:4px 6px;font-size:12px}
 }
 @media(max-width:590px){
- #mast nav button span,#mast #findAtlas span{display:none}
- #mast{gap:6px;padding:0 6px}
- #mast #atlasBrand svg{width:27px;height:27px}
- #mast nav button{font-size:13px;letter-spacing:0;padding:0 5px}
- #mast nav button svg{margin-left:3px}
- #mast nav{justify-content:space-evenly}
- #mast .readerTools{gap:0}
- #mast #findAtlas{padding:0 6px}
  .atlasPop{padding:12px}
  #chapterList{gap:6px}
  #chapterList button{padding:9px 3px;font-size:13px}
@@ -567,20 +649,11 @@ body.onlyMap main #restoreMain,#lifeView.onlyMap #restoreLife{display:block;posi
  #lifeTabs{scrollbar-width:none}
 }
 @media(max-width:355px){
- #mast{gap:2px;padding:0 3px}
- #mast nav button{font-size:12px;padding:0 4px}
- #mast .readerTools button{padding:0 4px}
- #mast nav button svg{display:none}
  #chapterList button{padding:8px 0;font-size:12px}
  #chapterList small{width:19px}
 }
 @media(prefers-reduced-motion:reduce){body button{transition:none}}
 
-/* 顶栏的版图按钮独立于当前浏览范围。 */
-#mast #showRealms{gap:6px;height:32px;align-self:center;border:1px solid #ffefc74a;border-radius:6px;color:#faf1df}
-#mast #showRealms svg{width:16px;height:17px;margin:0}
-#mast #showRealms[aria-pressed=true]{background:#f2d59e;border-color:#f2d59e;color:#153f36}
-#mast #showRealms:after{display:none}
 #chapterList{margin-top:16px}
 #atlas,#lifeMap{touch-action:none}
 #tools.royalMode{display:none!important}
@@ -616,14 +689,6 @@ body.onlyMap main #restoreMain,#lifeView.onlyMap #restoreLife{display:block;posi
  #realmInks i{width:8px;height:8px}
  #tools.ntMode :is(#ntCompare,#ntBook,#churchKey):not([hidden]){padding:4px;font-size:12px}
  #key{max-width:calc(100% - 60px);flex-wrap:wrap;gap:4px 8px}
-}
-@media(max-width:500px){
- #mast #showRealms{height:28px;gap:3px}
- #mast #showRealms svg{width:13px;height:13px}
-}
-@media(max-width:390px){
- #mast #showRealms svg,#mast #showChapters svg{display:none}
- #mast nav button{padding-inline:4px}
 }
 
 #map.panorama #tools label:has(#all),#map.panorama #tools label:has(#follow){display:none!important}
@@ -763,11 +828,6 @@ body.onlyMap main #restoreMain,#lifeView.onlyMap #restoreLife{display:block;posi
  #studyZoom button{width:30px;height:30px}
 }
 @media(max-width:1000px){
- #mast{gap:9px}
- #mast nav{gap:2px}
- #mast nav button{padding-inline:7px}
- #mast #findAtlas{min-width:0}
- #mast kbd{display:none}
  .lifeTop{gap:6px}
 }
 @media(max-width:820px){
@@ -789,15 +849,11 @@ body.onlyMap main #restoreMain,#lifeView.onlyMap #restoreLife{display:block;posi
  #compareLife span{display:none}
 }
 @media(max-width:640px){
- #mast nav button{padding-inline:4px}
- #mast #showRealms svg{display:none}
  .studyTop strong{font-size:15px}
  #studyView[data-mode=pair] .studyTop strong{display:none}
  .studyTop .studyExit{width:25px;border:0;padding:0}
 }
 @media(max-width:510px){
- #mast #showPlaces{display:none}
- #mast{gap:4px}
  .lifeTop #lifeWho{width:0;flex:1}
  #studyChoose{gap:3px}
  #studyChoose #placeChoice{width:100%}
@@ -822,8 +878,6 @@ body.onlyMap main #restoreMain,#lifeView.onlyMap #restoreLife{display:block;posi
 #studyRead .studyRow:hover{cursor:pointer}
 #studyView button:focus-visible,#sitePicker button:focus-visible{outline:2px solid #ac681f;outline-offset:-2px}
 /* 书名与地理研读 */
-#mast #atlasBrand span{display:grid;gap:2px;text-align:center}
-#mast #atlasBrand small{font:italic 12px/1 Georgia,"Times New Roman",serif;letter-spacing:2.2px;color:#edcb91}
 #studyPanel{position:relative}
 #map .landSwitch,#lifeGround .landSwitch,#studyGround .landSwitch{display:flex;flex-direction:column;position:absolute;bottom:121px;right:10px;z-index:4;align-items:center;justify-content:center;gap:2px;padding:4px 0;width:35px;height:45px;background:#fffaf0f5;color:#194f46;border-radius:6px;border:1px solid #79552743;box-shadow:0 1px 5px #3d351f23;font:600 12px/1.1 "Microsoft YaHei",sans-serif}
 .landSwitch svg{width:19px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
@@ -889,7 +943,6 @@ body.onlyMap main #restoreMain,#lifeView.onlyMap #restoreLife{display:block;posi
 #landMatches .landCount{margin-bottom:7px}
 .landModern{padding:7px 10px;border-left:2px solid #967238;background:#f5efdc;color:#415849;margin:4px 0 10px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
 @media(max-width:820px){
- #mast #atlasBrand span{display:none}
  #map:not(.landShort) .landSwitch,#lifeGround:not(.landShort) .landSwitch,#studyGround:not(.landShort) .landSwitch{bottom:97px;right:5px;width:29px;height:39px;font-size:11px}
  .landRuler{right:44px}
  #landPane .landTop{padding:2px 8px 2px 14px}
@@ -898,15 +951,9 @@ body.onlyMap main #restoreMain,#lifeView.onlyMap #restoreLife{display:block;posi
  #landRead{padding:9px 13px 14px}
  #landPane .landGroup{padding:9px 0}
 }
-@media(min-width:715px) and (max-width:820px){#mast #atlasBrand span{display:grid;font-size:17px}#mast #atlasBrand small{font-size:10px}}
 @container(max-width:330px){#landRead{padding-inline:10px}#landPane .landFilter{gap:3px}#landPane .landFilter button{padding-inline:5px}}
 
 #card h1 .landCompact{display:none}
-@media(min-width:400px) and (max-width:714px){
- #mast #atlasBrand svg{display:none}
- #mast #atlasBrand span{display:grid;font-size:15px}
- #mast #atlasBrand small{font-size:10px;letter-spacing:1px}
-}
 @media(max-width:399px){
  #card h1 .landCompact{display:inline-block;margin-left:12px;font:italic 14px Georgia,serif;letter-spacing:1.2px;color:#926333}
 }
@@ -919,10 +966,8 @@ body.onlyMap main #restoreMain,#lifeView.onlyMap #restoreLife{display:block;posi
 
 /* 与通史共用底色和字形，人物志保留自己独立的滚动区。 */
 #personTabs .kinJump{color:#895624;font-weight:600;white-space:nowrap}
-#results .kinShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+#results .kinShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 10px}
 #results .kinShelf button{display:flex;align-items:flex-start;text-align:left;flex-direction:column;justify-content:center;background:#e8eee4;border:1px solid #c7d8c8;color:var(--pine);border-radius:7px;padding:11px;gap:1px}
-#results .kinShelf button:first-child{background:var(--pine);color:#fff5df;border-color:var(--pine)}
-#results .kinShelf button:first-child small{color:#efcf9a}
 #results .kinShelf button:hover{box-shadow:inset 0 0 0 2px #ba8e4e}
 #results .kinShelf b{font-size:16px;color:inherit}
 #results .kinShelf small{color:#53675f;font-size:12px}
@@ -1109,8 +1154,7 @@ body{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--mast-height) m
 body.onlyMap{grid-template-rows:minmax(0,1fr)}
 #kinView[open],#lifeView[open],#studyView[open]{grid-template-columns:minmax(0,1fr)}
 #mainSplit,#lifeBody,#studyBody{min-width:0;min-height:0;overflow:hidden}
-#mast,#mast nav,.readerTools,#lifePane,.lifeTop,.studyTop,#studyPanelTop,#historyDock,footer,#historyPath,#readerPanel,#kinTabs,#kinPanel{min-width:0}
-#mast nav{display:flex!important;grid-template-columns:none}
+#mast,#lifePane,.lifeTop,.studyTop,#studyPanelTop,#historyDock,footer,#historyPath,#readerPanel,#kinTabs,#kinPanel{min-width:0}
 #mast button,.lifeTop button,.studyTop button,#historyDock button,.readTabs button,.scale button,.lifeZoom button,#studyZoom button{touch-action:manipulation}
 #historySlider{touch-action:none}
 #card,#studyRead,#lifeRead,#kinMain,#kinPanel,#kinBio,#kinTextBody,#results,#pickSites,#landRead,.atlasPop,#line,#lifeTabs,#studyFilters{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -1143,41 +1187,27 @@ body.onlyMap{grid-template-rows:minmax(0,1fr)}
 #lifeTrack{min-width:0}
 #historyDock #historyNames{min-width:0}
 #historyDock #historyPath{max-width:100%}
-#mast{width:100%;max-width:100%;min-height:0}
 body:not(.onlyMap) #mainSplit,#lifeView:not(.onlyMap) #lifeBody,#studyView:not(.mapSolo) #studyBody{grid-template-columns:minmax(0,1fr) var(--reader-width);grid-template-rows:minmax(0,1fr)}
 #studyView:not(.mapSolo) #studyBody{grid-template-columns:minmax(0,1fr) clamp(320px,var(--reader-width),540px)}
 @media(min-width:1500px){
  #card,#lifeRead,#studyRead{font-size:16px;padding:22px 28px 38px}
  #card .verse,#lifeRead .verse,#studyRead .verse{font-size:19px;line-height:2}
  #kinView .kinNetwork{row-gap:19px}
- #mast #atlasBrand span{font-size:23px}
  #kinMain .kinPerson{max-width:1820px}
 }
 @media(min-width:1800px){
  body{--mast-height:62px;--chapter-height:56px;--history-height:65px}
- #mast nav button,#mast #findAtlas,.readTabs button,.lifeTop button,.lifeTop select,.studyTop button{font-size:16px}
+ .readTabs button,.lifeTop button,.lifeTop select,.studyTop button{font-size:16px}
  #historyDock #historyNames button{font-size:15px}
  #kinMain .kinPerson{border-inline:1px solid var(--hair)}
 }
 @media(max-width:1100px){
- #mast{padding-inline:12px;gap:12px}
- #mast nav{gap:4px}
- #mast nav button{letter-spacing:0;padding-inline:8px;font-size:14px}
- #mast kbd,#mast .onlyMapBtn span{display:none}
- #mast #findAtlas{min-width:0;margin:0;justify-content:center}
  .lifeTop,.studyTop{gap:7px;padding-inline:9px}
  .lifeTop select,.lifeTop button,.studyTop button{font-size:13px}
  #studyChoose{gap:6px}
  #studyChoose select{width:min(195px,18vw)}
 }
 @media(max-width:950px){
- #mast{padding-inline:9px;gap:9px}
- #mast #full{display:none}
- #mast nav{gap:2px}
- #mast #atlasBrand span{font-size:17px;letter-spacing:1px}
- #mast nav button{padding:0 6px}
- #mast .readerTools button{min-width:34px;padding-inline:7px}
- #mast nav #showPlaces{display:flex}
  .lifeTop strong{display:none}
  .lifeTop #lifeWho{width:clamp(100px,30vw,230px)}
  #studyChoose{flex:1}
@@ -1186,15 +1216,6 @@ body:not(.onlyMap) #mainSplit,#lifeView:not(.onlyMap) #lifeBody,#studyView:not(.
  #studyExpand{margin-left:0}
 }
 @media(max-width:740px){
- #mast{padding-inline:6px;gap:6px}
- #mast #atlasBrand svg,#mast nav button svg,#mast #findAtlas span{display:none}
- #mast #atlasBrand span{display:grid;font-size:16px;letter-spacing:1px;line-height:1.18}
- #mast #atlasBrand small{display:block;font-size:10px;letter-spacing:1.5px;line-height:1.18;margin:3px 0 0}
- #mast nav{gap:1px;justify-content:space-evenly}
- #mast nav button{padding:0 5px;font-size:14px}
- #mast .readerTools{gap:1px}
- #mast .readerTools button{min-width:35px;height:37px;padding-inline:7px}
- #mast #findAtlas{padding-inline:7px}
  .lifeTop{gap:5px;padding-inline:6px}
  .lifeTop #lifeWho{width:0;flex:1}
  #lifeView .lifeTop .lifeDone span,#lifeView .lifeTop .lifeOnly span,#compareLife span{display:none}
@@ -1208,16 +1229,7 @@ body:not(.onlyMap) #mainSplit,#lifeView:not(.onlyMap) #lifeBody,#studyView:not(.
 }
 @media(max-width:510px){
  body{--mast-height:49px;--history-height:54px;--chapter-height:44px}
- #mast #showAll,#mast .onlyMapBtn{display:none}
  #atlasSettings .compactTool{display:flex}
- #mast{padding-inline:8px 4px;gap:4px}
- #mast #atlasBrand span{font-size:15px;letter-spacing:.8px}
- #mast nav button{padding:0 4px;font-size:13px}
- #mast nav{gap:0;justify-content:space-evenly}
- #mast .readerTools button{height:38px;min-width:34px;padding-inline:6px}
- #mast #findAtlas{background:#ffffff10;min-width:35px}
- #mast #moreAtlas svg{width:21px}
- #mast #atlasBrand small{font-size:10px;letter-spacing:1px}
  #historyDock{gap:12px;padding:0 12px 0 8px}
  #historyNames button small{line-height:1.16;font-size:10px}
  #historyDock #historyPlay{min-width:34px;min-height:34px}
@@ -1239,11 +1251,6 @@ body:not(.onlyMap) #mainSplit,#lifeView:not(.onlyMap) #lifeBody,#studyView:not(.
  #card h1 .landCompact{display:none}
 }
 @media(max-width:365px){
- #mast{gap:2px;padding:0 3px}
- #mast #atlasBrand span{display:none}
- #mast #atlasBrand svg{display:block;width:28px;height:28px}
- #mast nav button{font-size:13px;padding:0 3px}
- #mast #findAtlas,#mast .readerTools button{min-width:32px;padding-inline:4px}
  #card h1 .landCompact{display:inline-block}
  .lifeTop{gap:3px;padding-inline:3px}
  #lifeView .lifeTop button,#lifeView #lifeBack,#studyView .studyTop button{font-size:12px;padding-inline:4px}
@@ -1307,13 +1314,6 @@ body:not(.onlyMap) #mainSplit,#lifeView:not(.onlyMap) #lifeBody,#studyView:not(.
  body:not(.onlyMap) #mainSplit,#lifeView:not(.onlyMap) #lifeBody,#studyView:not(.mapSolo) #studyBody{grid-template-columns:minmax(0,1fr) clamp(241px,39%,390px);grid-template-rows:minmax(0,1fr)}
  .lifeTop,.studyTop{height:var(--mast-height);padding:0 6px;gap:5px}
  #mainHandle,#lifeHandle{display:none}
- #mast nav{padding:0;margin:0}
- #mast nav button{font-size:13px}
- #mast{gap:5px;padding-inline:6px}
- #mast .readerTools{gap:0}
- #mast #full,#mast #atlasBrand svg,#mast #findAtlas span,#mast .onlyMapBtn span,#mast nav button svg{display:none}
- #mast #atlasBrand span{display:grid;font-size:14px}
- #mast #atlasBrand small{letter-spacing:1px;font-size:10px}
  .readerPanel,#lifePane.readerPanel,#studyPanel{border:0;border-left:1px solid var(--hair);box-shadow:none}
  .readTabs{gap:1px;padding-inline:2px}
  #card,#lifeRead,#studyRead{font-size:14px;line-height:1.7;padding:9px 12px 24px}
@@ -1480,7 +1480,6 @@ html.hasKeyboard #finder #lifePreview{display:none}
 @media(min-width:520px) and (max-width:625px) and (max-height:520px){
  #lifeView .lifeTop #lifeWho{min-width:0;width:0}
  #mainSplit .readTabs,#lifeView .readTabs{padding-inline:2px}
- #mast nav button{font-size:13px}
  .lifeBar button{padding-inline:5px;min-width:24px}
  #lifeCount{font-size:11px}
  .lifeTop button{padding-inline:5px}
@@ -1514,7 +1513,6 @@ html.hasKeyboard #finder #lifePreview{display:none}
  #kinView .kinHub small{display:none}
  #kinView .kinHub b{font-size:15px}
 }
-
 
 
 /* 应许之地 · 网站信息 */
@@ -1617,11 +1615,6 @@ html.hasKeyboard #finder #lifePreview{display:none}
 html.hasKeyboard #help[open]{top:var(--kb-top,0px);bottom:auto;height:var(--kb-height,100dvh);max-height:var(--kb-height,100dvh)}
 
 
-
-/* 顶栏的图谱与人物查找可独立进入。 */
-#mast #showGraph{gap:6px}
-#mast #showGraph svg{width:19px;height:18px;margin:0;color:#ebc782}
-#mast #showGraph .graphShort{display:none}
 #kinGraph{position:relative;isolation:isolate;contain:layout paint;min-height:0;min-width:0;overflow:hidden;background:#112d2a}
 #kinGraph[hidden]{display:none!important}
 #kinProgress{position:relative;min-width:0;min-height:0;z-index:3;background:#123e39;color:#f7edd8}
@@ -1631,41 +1624,3 @@ html.hasKeyboard #help[open]{top:var(--kb-top,0px);bottom:auto;height:var(--kb-h
 #kinProgress .bookButtons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
 #kinProgress button{border:1px solid #f2deb5;background:transparent;color:#f8eaca;min-width:95px}
 #kinProgress button:first-child{background:#f1d8a9;color:#103e36}
-@media(max-width:1190px){
- #mast #showGraph svg{display:none}
- #mast nav{gap:3px}
- #mast nav button{letter-spacing:0;padding-inline:7px}
-}
-@media(max-width:950px){
- #mast nav button{padding-inline:5px}
- #mast nav{gap:2px}
-}
-@media(max-width:840px){
- #mast #showGraph .graphLong{display:none}
- #mast #showGraph .graphShort{display:inline}
- #mast #findAtlas span{display:none}
-}
-@media(max-width:740px){
- #mast nav{gap:0}
- #mast nav button{padding-inline:4px}
-}
-@media(max-width:590px){
- #mast{gap:3px;padding-inline:5px}
- #mast nav button{font-size:13px;padding-inline:3px}
-}
-@media(max-width:510px){
- #mast nav button{padding:0 3px}
- #mast .readerTools{gap:0}
- #mast .readerTools button,#mast #findAtlas{padding-inline:4px;min-width:33px}
-}
-@media(max-width:400px){
- #mast{padding-inline:3px;gap:2px}
- #mast nav button{padding:0 2px}
- #mast .readerTools button,#mast #findAtlas{min-width:31px}
- #mast #atlasBrand span{font-size:14px;letter-spacing:.5px}
-}
-@media(max-width:374px){
- #mast #atlasBrand span{display:none}
- #mast #atlasBrand svg{display:block;width:26px;height:26px}
-}
-#mast nav #showChapters span.compactEra{display:inline}

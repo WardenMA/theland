@@ -2,7 +2,7 @@
 
 一部供个人读经和小组查考使用的互动圣经地图与人物志。沿时间轴读旧约与新约，跟随一个人的行程，或回到同一座城，对读不同时期的经文。
 
-**[在线打开地图](https://theland-atlas.pages.dev/)**　·　[下载离线版 v1.0.1](https://github.com/WardenMA/theland/releases/download/v1.0.1/theland-v1.0.1-offline.html)　·　[版本说明](https://github.com/WardenMA/theland/releases/tag/v1.0.1)　·　[反馈问题](https://github.com/WardenMA/theland/issues)
+**[在线打开地图](https://theland-atlas.pages.dev/)**　·　[下载离线版 v1.0.2](https://github.com/WardenMA/theland/releases/download/v1.0.2/theland-v1.0.2-offline.html)　·　[版本说明](https://github.com/WardenMA/theland/releases/tag/v1.0.2)　·　[反馈问题](https://github.com/WardenMA/theland/issues)
 
 [![应许之地的历史全景，地图标出亚伯拉罕、旷野四十二站和保罗等行程，下方是通史时间轴](docs/overview.png)](https://theland-atlas.pages.dev/)
 
@@ -31,7 +31,7 @@
 
 ## 离线使用
 
-从上方下载 `theland-v1.0.1-offline.html`，保存后用浏览器打开即可。地图、人物图谱和经文都在这一个文件里。外部参考资料、问卷和 GitHub 需要联网。
+从上方下载 `theland-v1.0.2-offline.html`，保存后用浏览器打开即可。地图、人物图谱和经文都在这一个文件里。外部参考资料、问卷和 GitHub 需要联网。
 
 如果下载的是 GitHub 的源代码压缩包，请按[本地预览步骤](docs/DEPLOY.md#本地预览)运行网络版。直接双击 `public/index.html` 可能无法加载经文和图谱。
 

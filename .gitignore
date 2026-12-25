@@ -6,4 +6,5 @@ node_modules/
 __pycache__/
 *.zip
 /应许之地-离线版*.html
+/theland-*-offline.html
 
